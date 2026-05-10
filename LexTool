@@ -1,0 +1,60 @@
+
+%{
+#include<stdio.h>
+%}
+
+letter      [a-zA-Z]
+digit       [0-9]
+
+id          {letter}({letter}|{digit})*
+integer     {digit}+
+float       {digit}+"."{digit}+
+
+%%
+
+int|float|char|if|else|while|for
+                { printf("KEYWORD : %s\n", yytext); }
+
+{float}        { printf("FLOAT : %s\n", yytext); }
+
+{integer}      { printf("INTEGER : %s\n", yytext); }
+
+{id}           { printf("IDENTIFIER : %s\n", yytext); }
+
+"+"|"-"|"*"|"/"|"%"
+                { printf("ARITHMETIC OPERATOR : %s\n", yytext); }
+
+"<"|">"|"<="|">="|"=="|"!="
+                { printf("RELATIONAL OPERATOR : %s\n", yytext); }
+
+"&&"|"||"|"!"
+                { printf("LOGICAL OPERATOR : %s\n", yytext); }
+
+"="             { printf("ASSIGNMENT OPERATOR : %s\n", yytext); }
+
+";"|","|"("|")"|"{"|"}"
+                { printf("SPECIAL SYMBOL : %s\n", yytext); }
+
+[ \t\n]        { }
+
+.              { printf("INVALID TOKEN : %s\n", yytext); }
+
+%%
+
+int main()
+{
+    yylex();
+    return 0;
+}
+
+
+
+
+
+//sudo apt install flex
+//sudo apt install gcc
+//nano first.l
+//flex first.l
+//gcc lex.yy.c -lfl
+//./a.out
+
